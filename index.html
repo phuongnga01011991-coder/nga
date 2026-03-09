@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Mật mã rừng xanh</title>
+
+<style>
+body{
+font-family:Arial;
+background:linear-gradient(#c8e6c9,#e8f5e9);
+text-align:center;
+padding-bottom: 50px;
+}
+
+h1{color:#1b5e20;}
+
+.station{
+background:white;
+border-radius:12px;
+padding:20px;
+margin:20px auto;
+width:90%;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+position: relative;
+}
+
+/* HIỆU ỨNG KHÓA TRẠM */
+.locked {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(1);
+}
+
+.lock-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #444;
+    border-radius: 12px;
+    z-index: 10;
+}
+
+.cards,.candies{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin:10px;
+}
+
+.card{
+background:#ffd966;
+padding:12px 18px;
+font-size:22px;
+border-radius:8px;
+cursor:pointer;
+box-shadow: 0 4px #d4ac0d;
+}
+.card:active { transform: translateY(2px); box-shadow: none; }
+
+.dropzone{
+width:45px;
+height:30px;
+border:2px solid #444;
+border-radius:4px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:16px;
+font-weight:bold;
+background:white;
+position:absolute;
+transform:translateX(-50%);
+cursor: pointer;
+}
+
+.numberline{
+position:relative;
+display:inline-block;
+}
+
+.tree1{bottom:16px; left:77px;}
+.tree2{bottom:17px; left:222px;}
+.tree3{bottom:17px; left:366px;}
+.tree4{bottom:17px; left:463px;}
+
+.compare{font-size:24px;margin:10px;}
+select{font-size:22px;}
+
+.timer{font-size:24px;color:red;}
+.score{font-size:22px;color:#2e7d32;}
+
+button{
+padding:12px 25px;
+font-size:18px;
+background:#4caf50;
+color:white;
+border:none;
+border-radius:8px;
+margin-top:15px;
+cursor:pointer;
+box-shadow: 0 4px #1b5e20;
+}
+button:active { transform: translateY(2px); box-shadow: none; }
+
+.correct{
+background:#a5d6a7 !important;
+border:2px solid #2e7d32 !important;
+}
+
+.wrong{
+background:#ef9a9a !important;
+border:2px solid #c62828 !important;
+}
+
+.answers{
+display:flex;
+justify-content:center;
+gap:48px;
+margin-top:10px;
+}
+.answers .dropzone{
+position:static;
+transform:none;
+}
+
+.feedback-msg {
+    font-weight: bold;
+    margin-top: 15px;
+    min-height: 25px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌳 MẬT MÃ RỪNG XANH</h1>
+
+<div style="margin:20px;">
+👤 Nhập tên học sinh:
+<input id="studentName" type="text" style="font-size:18px;padding:5px; border-radius: 8px;">
+</div>
+
+<div class="timer">⏱ Thời gian: <span id="time">30:00</span></div>
+<div class="score">⭐ Điểm tổng: <span id="score">0</span></div>
+
+<div id="st1" class="station">
+<h2>Trạm 1: Khu vườn bí ẩn</h2>
+<p>Bấm số rồi bấm vào ô dưới tia số</p>
+<div class="numberline">
+<img src="https://user.slimemail.vn/uploads/1772976263.png" style="width:595px;height:223px;">
+<div class="dropzone tree1" data-ans="698"></div>
+<div class="dropzone tree2" data-ans="701"></div>
+<div class="dropzone tree3" data-ans="704"></div>
+<div class="dropzone tree4" data-ans="706"></div>
+</div>
+<div class="cards">
+<div class="card">704</div><div class="card">701</div><div class="card">698</div><div class="card">706</div>
+</div>
+<button onclick="checkStation1()">Kiểm tra trạm 1</button>
+<div id="msg1" class="feedback-msg"></div>
+<p>Điểm trạm 1: <span id="score1">0</span>/4</p>
+</div>
+
+<div id="st2" class="station locked">
+<div id="lock2" class="lock-overlay">🔒 Hoàn thành Trạm 1 để mở khóa</div>
+<h2>Trạm 2: Cân bằng vạn vật</h2>
+<p>Chọn dấu đúng</p>
+<div class="compare">597 <select class="q" data-ans="&lt;"><option>?</option><option>&gt;</option><option>&lt;</option><option>=</option></select> 603</div>
+<div class="compare">826 <select class="q" data-ans="&gt;"><option>?</option><option>&gt;</option><option>&lt;</option><option>=</option></select> 818</div>
+<div class="compare">654 <select class="q" data-ans="&lt;"><option>?</option><option>&gt;</option><option>&lt;</option><option>=</option></select> 659</div>
+<div class="compare">450 <select class="q" data-ans="="><option>?</option><option>&gt;</option><option>&lt;</option><option>=</option></select> 400 + 50</div>
+<div class="compare">405 <select class="q" data-ans="="><option>?</option><option>&gt;</option><option>&lt;</option><option>=</option></select> 400 + 5</div>
+<div class="compare">400 + 50 <select class="q" data-ans="&gt;"><option>?</option><option>&gt;</option><option>&lt;</option><option>=</option></select> 400 + 5</div>
+<button onclick="checkStation2()">Kiểm tra trạm 2</button>
+<div id="msg2" class="feedback-msg"></div>
+<p>Điểm trạm 2: <span id="score2">0</span>/6</p>
+</div>
+
+<div id="st3" class="station locked">
+<div id="lock3" class="lock-overlay">🔒 Hoàn thành Trạm 2 để mở khóa</div>
+<h2>Trạm 3: Kho báu ngọt ngào</h2>
+<img src="https://user.slimemail.vn/uploads/1772963429.png" style="width:595px;height:223px;">
+<p>Bấm vào số đã cho rồi bấm vào vị trí ô cần xếp</p>
+<div class="candies">
+<div class="card">500</div><div class="card">547</div><div class="card">495</div><div class="card">542</div>
+</div>
+<div class="answers">
+<div class="dropzone" data-ans="495"></div>
+<div class="dropzone" data-ans="500"></div>
+<div class="dropzone" data-ans="542"></div>
+<div class="dropzone" data-ans="547"></div>
+</div>
+<button onclick="checkStation3()">Kiểm tra trạm 3</button>
+<div id="msg3" class="feedback-msg"></div>
+<p>Điểm trạm 3: <span id="score3">0</span>/4</p>
+</div>
+
+<div style="margin:40px;">
+<button onclick="submitGame()" style="background:#1976d2;">📤 Đã nộp bài</button>
+</div>
+
+<audio id="winAudio" preload="auto">
+    <source src="https://user.slimemail.vn/uploads/1773000000_success.mp3" type="audio/mpeg">
+    <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let selected=null;
+const winAudio = document.getElementById("winAudio");
+
+// Biến lưu trữ số lần sai ở trạm 1 để hiện gợi ý xoay vòng
+let st1WrongCount = 0;
+const st1Hints = [
+    "Mỗi vạch tương ứng với 1 số. Con đếm lại từng vạch để tìm đúng vị trí.",
+    "Hãy tìm xem số của con nằm giữa hai số nào trên tia số.",
+    "Con đọc số từ trái sang phải. Số phải tăng dần thêm 1 đơn vị ở mỗi vạch."
+];
+
+document.querySelectorAll(".card").forEach(card=>{
+    card.onclick=function(){
+        selected=this.innerText;
+        document.querySelectorAll(".card").forEach(c => c.style.background = "#ffd966");
+        this.style.background = "#a5d6a7";
+        winAudio.play().then(() => { winAudio.pause(); winAudio.currentTime = 0; }).catch(() => {});
+    }
+});
+
+document.querySelectorAll(".dropzone").forEach(zone=>{
+    zone.onclick=function(){
+        if(selected){
+            this.innerText=selected;
+            this.classList.remove("wrong","correct");
+        }
+    }
+});
+
+let score=0, score1=0, score2=0, score3=0;
+let firstCheck1=true, firstCheck2=true, firstCheck3=true;
+let scored1=[false,false,false,false];
+let scored2=[false,false,false,false,false,false];
+let scored3=[false,false,false,false];
+
+function playSuccess() {
+    winAudio.currentTime = 0;
+    winAudio.play().catch(e => console.log("Audio play failed"));
+}
+
+function updateScore(){ document.getElementById("score").innerText=score; }
+
+function checkStation1(){
+    let correct=["698","701","704","706"];
+    let zones=document.querySelectorAll("#st1 .dropzone");
+    let allCorrect = true;
+    zones.forEach((z,i)=>{
+        z.classList.remove("correct","wrong");
+        if(z.innerText==correct[i]){
+            z.classList.add("correct");
+            if(firstCheck1 && !scored1[i]){ score++; score1++; scored1[i]=true; }
+        }else{ z.classList.add("wrong"); allCorrect = false; }
+    });
+    let msg = document.getElementById("msg1");
+    if(allCorrect && zones[0].innerText !== ""){
+        playSuccess();
+        msg.innerHTML = "<span style='color:green'>Chúc mừng con đã vượt qua trạm 1: Khu vườn bí ẩn! 🦊</span>";
+        document.getElementById("st2").classList.remove("locked");
+        document.getElementById("lock2").style.display = "none";
+        st1WrongCount = 0;
+    } else {
+        let hintIndex = st1WrongCount % st1Hints.length;
+        msg.innerHTML = "<span style='color:red'>" + st1Hints[hintIndex] + "</span>";
+        st1WrongCount++;
+    }
+    firstCheck1=false;
+    document.getElementById("score1").innerText=score1;
+    updateScore();
+}
+
+function checkStation2(){
+    let correct=["<",">","<","=","=" ,">"];
+    let qs=document.querySelectorAll("#st2 .q");
+    let allCorrect = true;
+
+    qs.forEach((q,i)=>{
+        q.classList.remove("correct","wrong");
+        if(q.value==correct[i]){
+            q.classList.add("correct");
+            if(firstCheck2 && !scored2[i]){ score++; score2++; scored2[i]=true; }
+        }else{ 
+            q.classList.add("wrong"); 
+            allCorrect = false;
+        }
+    });
+
+    let msg = document.getElementById("msg2");
+    if(allCorrect && qs[0].value !== "?"){
+        playSuccess();
+        msg.innerHTML = "<span style='color:green'>Chúc mừng con đã vượt qua trạm 2: Cân bằng vạn vật! 🦁</span>";
+        document.getElementById("st3").classList.remove("locked");
+        document.getElementById("lock3").style.display = "none";
+    } else {
+        msg.innerHTML = "<div style='color:red; line-height: 1.5;'>" +
+                        "So sánh từ hàng trăm &rarr; hàng chục &rarr; hàng đơn vị con nhé!<br>" +
+                        "Con hãy tính giá trị của từng bên rồi so sánh hai số nhé." +
+                        "</div>";
+    }
+    firstCheck2=false;
+    document.getElementById("score2").innerText=score2;
+    updateScore();
+}
+
+function checkStation3(){
+    let correct=["495","500","542","547"];
+    let zones=document.querySelectorAll("#st3 .answers .dropzone");
+    let allCorrect = true;
+    zones.forEach((z,i)=>{
+        z.classList.remove("correct","wrong");
+        if(z.innerText==correct[i]){
+            z.classList.add("correct");
+            if(firstCheck3 && !scored3[i]){ score++; score3++; scored3[i]=true; }
+        }else{ z.classList.add("wrong"); allCorrect = false; }
+    });
+    let msg = document.getElementById("msg3");
+    if(allCorrect && zones[0].innerText !== ""){
+        playSuccess();
+        msg.innerHTML = "<span style='color:green'>Chúc mừng con đã vượt qua trạm 3: Kho báu ngọt ngào! 🐼</span>";
+    } else {
+        msg.innerHTML = "<span style='color:red'>Con so sánh theo hàng: xem hàng trăm trước, rồi đến hàng chục, hàng đơn vị.</span>";
+    }
+    firstCheck3=false;
+    document.getElementById("score3").innerText=score3;
+    updateScore();
+}
+
+function submitGame(){
+    let name=document.getElementById("studentName").value;
+    if(name==""){ alert("Vui lòng nhập tên trước khi nộp bài!"); return; }
+    alert("📤 BÀI ĐÃ NỘP\n\n"+"👤 Học sinh: "+name+"\n\n"+"🌳 Trạm 1: "+score1+"/4\n"+"⚖️ Trạm 2: "+score2+"/6\n"+"🍬 Trạm 3: "+score3+"/4\n\n"+"⭐ Tổng điểm: "+score);
+    document.querySelectorAll("button").forEach(btn=>{ btn.disabled=true });
+}
+
+let time=1800;
+let timer=setInterval(()=>{
+    time--; let m=Math.floor(time/60); let s=time%60;
+    if(s<10)s="0"+s;
+    document.getElementById("time").innerText=m+":"+s;
+    if(time<=0){ clearInterval(timer); alert("Hết giờ!"); }
+},1000);
+</script>
+</body>
+</html>
